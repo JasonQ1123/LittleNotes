@@ -112,3 +112,43 @@ test('编辑昵称、裁剪头像和恢复默认头像', async ({ page }, testIn
   await expect(avatar).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('外观偏好支持切换深色、刷新保留并跨设备同步', async ({ page, browser }, testInfo) => {
+  const username = `theme_${testInfo.project.name}_${Date.now().toString(36)}`;
+  const password = 'profile-browser-2026';
+  await page.goto('/login');
+  await page.getByRole('button', { name: '注册账号', exact: true }).click();
+  await page.getByLabel('怎么称呼你').fill('暗色测试');
+  await page.getByLabel('用户名', { exact: true }).fill(username);
+  await page.getByLabel('密码', { exact: true }).fill(password);
+  await fillEmailVerification(page, `${username}@example.com`);
+  await page.getByRole('button', { name: '开启我们的小故事' }).click();
+  await expect(page).toHaveURL(/\/$/);
+
+  await page.goto('/space');
+  const group = page.getByRole('group', { name: '外观' });
+  await expect(group.getByRole('button', { name: '跟随系统' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await group.getByRole('button', { name: '深色' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+  const darkAudit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(darkAudit.violations).toEqual([]);
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(group.getByRole('button', { name: '深色' })).toHaveAttribute('aria-pressed', 'true');
+
+  // A fresh browser context (no localStorage) must receive the same dark preference after login.
+  const otherContext = await browser.newContext();
+  const otherPage = await otherContext.newPage();
+  await otherPage.goto('/login');
+  await otherPage.getByLabel('用户名', { exact: true }).fill(username);
+  await otherPage.getByLabel('密码', { exact: true }).fill(password);
+  await otherPage.getByRole('button', { name: '回到小纸条' }).click();
+  await expect(otherPage).toHaveURL(/\/$/);
+  await expect(otherPage.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await otherContext.close();
+});

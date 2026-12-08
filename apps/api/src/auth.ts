@@ -52,7 +52,12 @@ export type Actor = {
   spaceVersion?: number;
 };
 // Kept inside the authentication service; never serialize this credential to a response.
-type OwnUser = Actor & { email: string | null; emailVerifiedAt: Date | null; authVersion: number };
+type OwnUser = Actor & {
+  email: string | null;
+  emailVerifiedAt: Date | null;
+  authVersion: number;
+  themePreference: string;
+};
 type VerifiedUser = OwnUser & { passwordHash: string };
 export const memberSelect = { id: true, nickname: true, avatarKey: true } as const;
 export const userSelect = { ...memberSelect, username: true, spaceId: true } as const;
@@ -62,9 +67,10 @@ export const authSelect = {
   email: true,
   emailVerifiedAt: true,
   authVersion: true,
+  themePreference: true,
 } as const;
 export function ownProfile(user: OwnUser) {
-  const { email, emailVerifiedAt, authVersion: _version, ...profile } = user;
+  const { email, emailVerifiedAt, authVersion: _version, themePreference, ...profile } = user;
   // Never spread credentials into a response, including registration/login return values.
   return {
     ...withAvatar({
@@ -74,6 +80,8 @@ export function ownProfile(user: OwnUser) {
       spaceId: profile.spaceId,
       avatarKey: profile.avatarKey,
     }),
+    themePreference:
+      themePreference === 'light' || themePreference === 'dark' ? themePreference : 'system',
     requiresEmailBinding: !email || !emailVerifiedAt,
     maskedEmail: email ? `${email.split('@')[0].slice(0, 1)}***@${email.split('@')[1]}` : null,
   };

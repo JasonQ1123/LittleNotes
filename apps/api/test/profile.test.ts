@@ -217,4 +217,31 @@ describe('个人资料和头像', { concurrency: false }, () => {
     await a.get(me.avatarUrl).expect(404);
     assert.equal((await a.delete('/api/users/me/avatar').expect(200)).body.avatarUrl, null);
   });
+
+  it('外观偏好默认为 system，支持更新且不向伴侣暴露', async () => {
+    assert.equal((await a.get('/api/auth/me').expect(200)).body.themePreference, 'system');
+    const dark = (
+      await a.patch('/api/users/me/preferences').send({ themePreference: 'dark' }).expect(200)
+    ).body;
+    assert.equal(dark.themePreference, 'dark');
+    assert.equal((await a.get('/api/auth/me').expect(200)).body.themePreference, 'dark');
+    const light = (
+      await a.patch('/api/users/me/preferences').send({ themePreference: 'light' }).expect(200)
+    ).body;
+    assert.equal(light.themePreference, 'light');
+    await a.patch('/api/users/me/preferences').send({ themePreference: 'sepia' }).expect(400);
+    await a
+      .patch('/api/users/me/preferences')
+      .send({ themePreference: 'dark', nickname: '越权' })
+      .expect(400);
+    await request(app.getHttpServer())
+      .patch('/api/users/me/preferences')
+      .send({ themePreference: 'dark' })
+      .expect(401);
+    const partnerView = (await b.get('/api/spaces/current').expect(200)).body.members.find(
+      (m: any) => m.id === id,
+    );
+    assert.equal(partnerView.themePreference, undefined);
+    assert.equal((await b.get('/api/auth/me').expect(200)).body.themePreference, 'system');
+  });
 });

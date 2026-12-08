@@ -22,7 +22,7 @@ import { Response } from 'express';
 import sharp from 'sharp';
 import { Actor, CurrentUser, authSelect, ownProfile } from './auth';
 import { Database } from './database';
-import { UpdateProfileDto } from './dto';
+import { UpdatePreferencesDto, UpdateProfileDto } from './dto';
 import { activeSpaceScope } from './space-access';
 
 const avatarLimit = 192 * 1024;
@@ -41,6 +41,18 @@ export class ProfilesService {
         tx.user.update({
           where: { id: user.id },
           data: { nickname: dto.nickname },
+          select: authSelect,
+        }),
+      ),
+    );
+  }
+
+  async updatePreferences(user: Actor, dto: UpdatePreferencesDto) {
+    return ownProfile(
+      await this.db.atomic((tx) =>
+        tx.user.update({
+          where: { id: user.id },
+          data: { themePreference: dto.themePreference },
           select: authSelect,
         }),
       ),
@@ -117,6 +129,11 @@ export class ProfilesController {
   @Patch('me')
   update(@CurrentUser() user: Actor, @Body() dto: UpdateProfileDto) {
     return this.service.update(user, dto);
+  }
+
+  @Patch('me/preferences')
+  updatePreferences(@CurrentUser() user: Actor, @Body() dto: UpdatePreferencesDto) {
+    return this.service.updatePreferences(user, dto);
   }
 
   @Put('me/avatar')

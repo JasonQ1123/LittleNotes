@@ -15,8 +15,9 @@ model User {
   passwordHash String
   email        String?  @unique
   emailVerifiedAt DateTime?
-  authVersion  Int      @default(0)
-  spaceId      String?
+  authVersion     Int       @default(0)
+  themePreference String    @default("system")
+  spaceId         String?
   space        Space?   @relation(fields: [spaceId], references: [id])
   sessions     Session[]
   memberships  SpaceMembership[]
