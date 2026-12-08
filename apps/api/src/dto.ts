@@ -126,6 +126,11 @@ export class RegisterDto extends UsernameDto {
 export class UpdateProfileDto {
   @ApiProperty() @trim() @IsString() @IsNotEmpty() @MaxLength(30) nickname!: string;
 }
+export class UpdatePreferencesDto {
+  @ApiProperty({ enum: ['light', 'dark', 'system'] })
+  @IsIn(['light', 'dark', 'system'])
+  themePreference!: 'light' | 'dark' | 'system';
+}
 export class ChangePasswordDto {
   @ApiProperty()
   @IsString()

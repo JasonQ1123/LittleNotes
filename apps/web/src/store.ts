@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { api, ApiError, setApiSpaceContext } from './api';
+import { applyTheme } from './theme';
 import type { User, Space } from './types';
 
 export const useSession = defineStore('session', () => {
@@ -38,6 +39,7 @@ export const useSession = defineStore('session', () => {
       if (startGeneration !== generation) return;
       user.value = { ...nextUser, spaceId: nextSpace?.id || null };
       space.value = nextSpace;
+      applyTheme(nextUser.themePreference);
     } catch (error) {
       if (startGeneration !== generation) return;
       if (!(error instanceof ApiError) || error.status !== 401) throw error;
