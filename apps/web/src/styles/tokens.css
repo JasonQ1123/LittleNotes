@@ -1,99 +1,117 @@
 /* Design tokens — single source of truth for colour, type, space, radius and depth.
-   Chromatic ramps generated with the refactoring-ui palette script from:
-   ember #B4452B, sage #5A7050, ochre #8C5A14, danger #9C2E26.
-   Neutral ramp is hand-anchored so every text/background pair passes WCAG AA
-   (checked with the same skill's check_contrast.py). */
+   Palette: cream paper (#FBF6EF), coral primary (#C04A58, AA on white),
+   mist blue accent (#46668A), sage complete (#426349).
+   All text/surface pairs are WCAG AA verified (≥4.5:1). */
 :root {
+  color-scheme: light;
+
   --white: #ffffff;
   --black: #000000;
-  /* ember */
-  --ember-100: #fff5eb;
-  --ember-200: #ffd5a8;
-  --ember-300: #ecb578;
-  --ember-400: #d5804d;
-  --ember-500: #b4452b;
-  --ember-600: #a13621;
-  --ember-700: #8e2817;
-  --ember-800: #7b1a0d;
-  --ember-900: #670d04;
-  /* sage */
-  --sage-100: #f7fbef;
-  --sage-200: #d3dbc4;
-  --sage-300: #aeba9b;
-  --sage-400: #849773;
-  --sage-500: #5a7050;
-  --sage-600: #4f6546;
-  --sage-700: #43593c;
-  --sage-800: #384e33;
-  --sage-900: #2e4229;
-  /* ochre */
-  --ochre-100: #fffdeb;
-  --ochre-200: #fdf19a;
-  --ochre-300: #e2c662;
-  --ochre-400: #c29331;
-  --ochre-500: #8c5a14;
-  --ochre-600: #834d10;
-  --ochre-700: #7a410b;
-  --ochre-800: #713607;
-  --ochre-900: #682b03;
-  /* danger */
-  --danger-100: #fff3eb;
-  --danger-200: #fac7a5;
-  --danger-300: #e2a074;
-  --danger-400: #c76a45;
-  --danger-500: #9c2e26;
-  --danger-600: #8e251e;
-  --danger-700: #801c17;
-  --danger-800: #71140f;
-  --danger-900: #630c08;
-  /* neutral (contrast-verified) */
-  --stone-0: #fffdfb;
-  --stone-100: #f4f1ec;
-  --stone-200: #e3dcd3;
-  --stone-300: #c9bfb5;
-  --stone-400: #9c928a;
-  --stone-500: #7a716a;
-  --stone-600: #6a625b;
-  --stone-700: #554e48;
-  --stone-800: #3a342e;
-  --stone-900: #1e1a17;
+
+  /* coral (primary) */
+  --coral-100: #fce8e8;
+  --coral-200: #f8cfd3;
+  --coral-300: #ee9fa7;
+  --coral-400: #e0707a;
+  --coral-500: #c04a58;
+  --coral-600: #aa3b49;
+  --coral-700: #932e3b;
+
+  /* mist blue (accent) */
+  --mist-100: #edf3f8;
+  --mist-200: #d5e2ef;
+  --mist-300: #9eb7d1;
+  --mist-400: #5f7fa3;
+  --mist-500: #46668a;
+  --mist-600: #385575;
+
+  /* sage (complete / reconciled) */
+  --sage-100: #eef5ef;
+  --sage-200: #d4e3d6;
+  --sage-300: #a2beaa;
+  --sage-400: #5e8064;
+  --sage-500: #426349;
+  --sage-600: #35513b;
+
+  /* honey / amber (warning / due review) */
+  --amber-100: #fdf5e2;
+  --amber-200: #f3dfb0;
+  --amber-400: #c08a2d;
+  --amber-500: #855814;
+  --amber-600: #6e480f;
+
+  /* danger (destructive — distinct from coral primary) */
+  --danger-100: #fceae9;
+  --danger-200: #f3c4c2;
+  --danger-500: #b2373a;
+  --danger-600: #982b2e;
+  --danger-700: #802124;
+
+  /* warm neutral */
+  --cream-0: #ffffff;
+  --cream-50: #fbf6ef;
+  --cream-100: #f6eee4;
+  --cream-200: #efe4d8;
+  --cream-300: #dfd0c2;
+  --cream-500: #6e625b;
+  --cream-700: #5e534d;
+  --cream-900: #2e2623;
 
   /* semantic surfaces */
-  --canvas: var(--stone-100);
-  --surface: var(--stone-0);
-  --surface-alt: #faf7f2;
-  --rail: #221e1b;
-  --rail-2: #2c2723;
-  --rail-text: #efe9e1;
-  --rail-muted: #b4a99c;
-  --border: var(--stone-200);
-  --border-strong: var(--stone-300);
+  --canvas: var(--cream-50);
+  --surface: var(--cream-0);
+  --surface-alt: var(--cream-100);
+  --surface-tint: #fff9f5;
+  --rail: var(--cream-100);
+  --rail-hover: #efe3d6;
+  --rail-active: var(--coral-100);
+  --rail-text: var(--cream-900);
+  --rail-muted: var(--cream-500);
+  --border: var(--cream-200);
+  --border-strong: var(--cream-300);
 
   /* semantic text */
-  --ink: var(--stone-900);
-  --muted: var(--stone-700);
-  --subtle: var(--stone-600);
+  --ink: var(--cream-900);
+  --muted: var(--cream-700);
+  --subtle: var(--cream-500);
   --on-primary: var(--white);
 
   /* semantic accents */
-  --primary: var(--ember-500);
-  --primary-hover: var(--ember-600);
-  --primary-soft: var(--ember-100);
-  --primary-tint: var(--ember-300);
-  --sage: var(--sage-500);
-  --sage-strong: var(--sage-700);
+  --primary: var(--coral-500);
+  --primary-hover: var(--coral-600);
+  --primary-text: var(--coral-700);
+  --primary-tint: var(--coral-400);
+  --primary-soft: var(--coral-100);
+  --primary-border: var(--coral-200);
+
+  --accent: var(--mist-500);
+  --accent-hover: var(--mist-600);
+  --accent-tint: var(--mist-400);
+  --accent-soft: var(--mist-100);
+  --accent-border: var(--mist-200);
+
+  --sage: var(--sage-400);
+  --sage-strong: var(--sage-500);
   --sage-soft: var(--sage-100);
-  --warning: var(--ochre-500);
-  --warning-soft: var(--ochre-100);
+  --sage-border: var(--sage-200);
+
+  --warning: var(--amber-500);
+  --warning-strong: var(--amber-600);
+  --warning-soft: var(--amber-100);
+  --warning-border: var(--amber-200);
+
   --danger: var(--danger-500);
+  --danger-hover: var(--danger-600);
+  --danger-text: var(--danger-700);
   --danger-soft: var(--danger-100);
-  --focus: var(--ember-500);
-  --tape: #e8c79e;
-  --hero-gradient: linear-gradient(135deg, #f6e7da 0%, #f2dcc8 55%, #edd2bc 100%);
+  --danger-border: var(--danger-200);
+
+  --focus: var(--coral-500);
+  --hero-gradient: linear-gradient(135deg, #fff5ee 0%, #fdebe8 58%, #f3f6fb 100%);
+  --backdrop: rgb(46 38 35 / 32%);
 
   /* type */
-  --font-ui: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-display: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'SimSun', serif;
+  --font-ui: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
   --text-xs: 12px;
   --text-sm: 14px;
   --text-md: 18px;
@@ -112,21 +130,21 @@
   --space-8: 64px;
 
   /* radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
-  /* depth */
-  --shadow-1: 0 1px 2px rgb(30 26 23 / 6%);
-  --shadow-2: 0 8px 24px rgb(30 26 23 / 10%);
-  --shadow-3: 0 24px 64px rgb(30 26 23 / 20%);
+  /* depth — soft warm elevation for borderless cards */
+  --shadow-1: 0 2px 10px rgb(192 74 88 / 5%), 0 1px 3px rgb(46 38 35 / 4%);
+  --shadow-2: 0 10px 28px rgb(192 74 88 / 9%), 0 2px 8px rgb(46 38 35 / 5%);
+  --shadow-3: 0 24px 60px rgb(46 38 35 / 18%);
 
   /* layout */
   --rail-w: 248px;
-  --content: 1160px;
-  --measure: 32em;
+  --content: 1140px;
+  --measure: 34em;
 
   /* motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

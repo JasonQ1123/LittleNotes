@@ -64,15 +64,7 @@ onMounted(load);
       /></RouterLink>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="art-orbit orbit-one"></div>
-      <div class="hero-paper back-paper"></div>
-      <div class="hero-paper front-paper">
-        <span class="paper-tape"></span><span class="handwritten">给亲爱的我们</span>
-        <div class="paper-rule"></div>
-        <p>认真听，好好说。<br />有分歧，也有拥抱。</p>
-        <AppIcon name="heart" :size="28" class="paper-heart" />
-      </div>
-      <div class="floating-flower"><AppIcon name="flower" :size="28" /></div>
+      <AppIcon name="heart" :size="48" />
     </div>
   </section>
   <ErrorState v-if="error" :message="error" @retry="load" />

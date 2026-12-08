@@ -1,0 +1,92 @@
+/* Dialogs and toast notifications. */
+.dialog {
+  margin: auto;
+  width: min(460px, calc(100% - 32px));
+  padding: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-3);
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.dialog h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-md);
+}
+
+.dialog > p {
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: var(--space-5);
+}
+
+.toast-message {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: min(560px, calc(100% - 32px));
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-2);
+  z-index: 100;
+}
+
+.toast-message .icon-button {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.toast-message .icon-button:hover {
+  background: rgb(255 255 255 / 14%);
+  color: inherit;
+  opacity: 1;
+}
+
+.toast-message.error {
+  background: var(--danger);
+  color: var(--on-primary);
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition:
+    opacity var(--dur) var(--ease-out),
+    translate var(--dur) var(--ease-out);
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+@media (max-width: 900px) {
+  .toast-message {
+    bottom: 84px;
+    border-radius: var(--radius-lg);
+  }
+}
