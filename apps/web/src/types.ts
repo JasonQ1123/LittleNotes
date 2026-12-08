@@ -1,3 +1,5 @@
+import type { ThemePreference } from './theme';
+
 export interface User {
   requiresEmailBinding: boolean;
   maskedEmail: string | null;
@@ -6,6 +8,7 @@ export interface User {
   nickname: string;
   avatarUrl: string | null;
   spaceId: string | null;
+  themePreference: ThemePreference;
 }
 export interface Member {
   id: string;

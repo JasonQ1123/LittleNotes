@@ -105,6 +105,6 @@
 
 ## 8. 已知边界
 
-- 暗色模式与账号级主题偏好在下一 PR（`feat/theme-preference`）中接入；`tokens.css` 已按语义层组织，后续只需增加 `[data-theme='dark']` 覆盖。
+- 暗色模式已实现（`[data-theme='dark']`），偏好（`light` / `dark` / `system`）保存在账号 `themePreference` 列，跨设备同步，并在挂载前通过 `localStorage` 预渲染避免闪烁。
 - 品牌标重绘与 6 场景亮/暗 AI 插画在第三 PR（`feat/brand-illustrations`）中合入，当前首页与登录页插画位使用柔和渐变占位。
 - `index.html` 里的 `og:image` 目前写相对路径；生产域名（`SITE_ADDRESS`）确定后改为 `https://<域名>/og.png`。

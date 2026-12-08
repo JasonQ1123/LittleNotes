@@ -2,6 +2,7 @@
 import { nextTick, ref } from 'vue';
 import { api, useTask } from '../api';
 import { useSession } from '../store';
+import { applyTheme, type ThemePreference } from '../theme';
 import type { User } from '../types';
 import UserAvatar from './UserAvatar.vue';
 import AvatarEditor from './AvatarEditor.vue';
@@ -74,6 +75,35 @@ async function reset() {
     confirmReset.value = false;
   }
 }
+const themeOptions: { value: ThemePreference; label: string }[] = [
+  { value: 'light', label: '浅色' },
+  { value: 'dark', label: '深色' },
+  { value: 'system', label: '跟随系统' },
+];
+
+async function setTheme(next: ThemePreference) {
+  if (busy.value || session.user?.themePreference === next) return;
+  const previous = session.user?.themePreference || 'system';
+  applyTheme(next);
+  try {
+    const updated = await run(
+      () =>
+        api<User>('/users/me/preferences', {
+          method: 'PATCH',
+          body: { themePreference: next },
+        }),
+      '外观设置已保存',
+    );
+    if (updated) {
+      apply(updated);
+      applyTheme(updated.themePreference);
+    } else {
+      applyTheme(previous);
+    }
+  } catch {
+    applyTheme(previous);
+  }
+}
 </script>
 <template>
   <div class="profile-row">
@@ -142,6 +172,22 @@ async function reset() {
   >
     修改昵称
   </button>
+  <div class="theme-setting">
+    <span id="theme-setting-label" class="theme-setting-label">外观</span>
+    <div class="segmented theme-segmented" role="group" aria-labelledby="theme-setting-label">
+      <button
+        v-for="option in themeOptions"
+        :key="option.value"
+        type="button"
+        :class="{ selected: (session.user?.themePreference || 'system') === option.value }"
+        :aria-pressed="(session.user?.themePreference || 'system') === option.value"
+        :disabled="busy"
+        @click="setTheme(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    </div>
+  </div>
   <AvatarEditor
     v-if="file"
     :file="file"
