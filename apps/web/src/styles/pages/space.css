@@ -1,0 +1,171 @@
+/* Space & profile settings, invitations, security card and avatar crop editor. */
+.settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.settings-card {
+  padding: var(--space-5);
+}
+
+.settings-card > h2 {
+  margin-bottom: var(--space-4);
+}
+
+.settings-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.space-cover {
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--hero-gradient);
+  text-align: center;
+}
+
+.space-cover h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-lg);
+  color: var(--ink);
+}
+
+.space-cover p {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.invite-result {
+  margin-top: var(--space-4);
+}
+
+.invitation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.settings-card .btn.full + .btn.full {
+  margin-top: var(--space-2);
+}
+
+.security-email {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* Profile row & avatar editor */
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.profile-row h3 {
+  font-size: var(--text-md);
+  color: var(--ink);
+}
+
+.profile-row p {
+  font-size: var(--text-xs);
+  color: var(--subtle);
+}
+
+.profile-avatar-button {
+  display: inline-flex;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.profile-file-input {
+  display: none;
+}
+
+.profile-avatar-actions {
+  flex-wrap: wrap;
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+}
+
+.profile-image-hint {
+  color: var(--subtle);
+  font-size: var(--text-xs);
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.profile-edit-button,
+.profile-name-form {
+  margin-bottom: var(--space-3);
+}
+
+.avatar-editor,
+.password-dialog {
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+}
+
+.avatar-crop-wrap {
+  max-width: 256px;
+  margin: 0 auto var(--space-5);
+}
+
+.avatar-crop {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  cursor: grab;
+  touch-action: none;
+}
+
+.avatar-crop:active {
+  cursor: grabbing;
+}
+
+.avatar-zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.avatar-zoom input {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--primary);
+}
+
+.avatar-editor-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.avatar-editor-actions .text-button {
+  margin-right: auto;
+}
+
+@media (max-width: 900px) {
+  .settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

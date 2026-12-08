@@ -1,0 +1,73 @@
+/* Borderless elevated cards, panels and notices. */
+.panel,
+.content-panel,
+.stat-card,
+.settings-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.content-panel {
+  padding: var(--space-5);
+}
+
+.content-panel > h2 {
+  margin-bottom: var(--space-2);
+}
+
+.content-panel .section-heading,
+.panel .section-heading {
+  margin-bottom: var(--space-3);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.notice > svg {
+  margin-top: 2px;
+}
+
+.notice.warm {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.notice.error-notice,
+.error-notice {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  justify-content: space-between;
+}
+
+.notice.error-notice .text-button,
+.error-notice .text-button {
+  color: var(--danger-text);
+}
+
+/* Soft semantic icon backgrounds */
+.sage-bg {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.peach-bg {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.yellow-bg {
+  background: var(--warning-soft);
+  color: var(--warning);
+}

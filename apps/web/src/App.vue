@@ -98,9 +98,8 @@ onBeforeUnmount(() => {
         ></RouterLink>
       </nav>
       <div class="sidebar-note">
-        <AppIcon name="leaf" :size="24" />
+        <AppIcon name="leaf" :size="20" />
         <p>慢慢说，好好听。<br />每一步，都算数。</p>
-        <span class="little-line"></span>
       </div>
       <RouterLink to="/space" class="space-link"
         ><div class="avatar-pair">

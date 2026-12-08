@@ -48,15 +48,8 @@ async function submit() {
       <div class="auth-story-body">
         <h1>有些话，写下来。<br />有些约定，<span>一起记得。</span></h1>
         <p>收藏每一次认真沟通，<br />让和好之后的小改变，有迹可循。</p>
-        <div class="auth-paper-board" aria-hidden="true">
-          <div class="paper paper-one">
-            <span class="paper-tape"></span><AppIcon name="heart" :size="27" />
-            <p>不是每一次都很完美，<br />但我们愿意一起变好。</p>
-            <small>给我们的一张小纸条</small>
-          </div>
-          <div class="paper paper-two">
-            <AppIcon name="leaf" :size="32" /><span>慢慢来，也没关系。</span>
-          </div>
+        <div class="auth-art" aria-hidden="true">
+          <AppIcon name="heart" :size="52" />
         </div>
       </div>
       <div class="auth-caption"><AppIcon name="lock" :size="15" />只属于你们两个人的共同空间</div>
